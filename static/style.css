@@ -1,0 +1,424 @@
+/* ============================================================
+   Question Paper Analyzer — upload.html / index.html styles
+   Theme: "Marked Exam Paper" — navy ink, gold seal, red-pen accent
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+  /* Palette */
+  --navy:           #1B2A4A;   /* primary ink */
+  --navy-dark:      #101B30;
+  --paper:          #F5F4EF;   /* exam-sheet paper */
+  --paper-raised:   #FFFFFF;
+  --gold:           #C9A227;   /* wax-seal accent */
+  --gold-soft:      #F1E3B4;
+  --crimson:        #B23A48;   /* red-pen mark */
+  --crimson-soft:   #F3D9DC;
+  --text-main:      #22283A;
+  --text-muted:     #5C6178;
+  --border-soft:    rgba(27, 42, 74, 0.14);
+  --shadow-soft:    0 10px 26px rgba(27, 42, 74, 0.12);
+
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Ruled exam-sheet paper texture + notebook margin line */
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text-main);
+  min-height: 100vh;
+  line-height: 1.55;
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 30px,
+      rgba(27, 42, 74, 0.05) 31px
+    ),
+    radial-gradient(circle at 100% 0%, rgba(201, 162, 39, 0.08), transparent 45%),
+    var(--paper);
+}
+
+body::before {
+  /* red notebook margin line */
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 88px;
+  width: 1px;
+  background: rgba(178, 58, 72, 0.18);
+  z-index: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  body::before { display: none; }
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------------- Account bar ---------------- */
+
+.account-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  margin-bottom: 24px;
+  background: var(--paper-raised);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.account-bar strong {
+  color: var(--navy);
+}
+
+.account-bar a {
+  color: var(--crimson);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.account-bar a:hover {
+  text-decoration: underline;
+}
+
+/* ---------------- Header ---------------- */
+
+.header-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.logo-icon,
+.logo-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid var(--gold);
+  box-shadow: var(--shadow-soft);
+}
+
+.logo-box {
+  position: relative;
+}
+
+.logo-box::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 10px;
+  border-left: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  transform: rotate(-45deg);
+  top: 15px;
+  left: 14px;
+}
+
+.header-section h1 {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 1.02rem;
+  margin: 0;
+}
+
+/* ---------------- Cards ---------------- */
+
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 28px 30px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 28px;
+  position: relative;
+}
+
+/* dog-eared corner, like a real exam paper */
+.card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 18px 18px 0;
+  border-color: transparent var(--paper) transparent transparent;
+  filter: drop-shadow(-1px 1px 1px rgba(27,42,74,0.15));
+}
+
+.how-it-works-card h2 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  margin: 0 0 6px;
+  color: var(--navy);
+}
+
+.intro-text {
+  color: var(--text-muted);
+  margin: 0 0 18px;
+}
+
+.features-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.features-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.97rem;
+}
+
+.features-list .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: var(--gold-soft);
+  font-size: 1.05rem;
+}
+
+/* ---------------- Upload area ---------------- */
+
+form#uploadForm {
+  margin-bottom: 8px;
+}
+
+.upload-area {
+  border: 2px dashed var(--border-soft);
+  border-radius: 10px;
+  background: var(--paper-raised);
+  padding: 44px 28px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+/* staple mark, top-left, like a stapled answer booklet */
+.upload-area::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 28px;
+  width: 20px;
+  height: 10px;
+  background: #9AA0AE;
+  border-radius: 2px;
+  transform: rotate(-4deg);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+}
+
+.upload-area:hover {
+  border-color: var(--crimson);
+  transform: translateY(-1px);
+}
+
+.upload-area.dragover {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.upload-icon {
+  margin-bottom: 12px;
+}
+
+.upload-area h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  margin: 0 0 6px;
+  color: var(--navy);
+}
+
+.upload-area p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* ---------------- File list ---------------- */
+
+.file-list {
+  margin-top: 16px;
+}
+
+.files-uploaded {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.files-uploaded li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper-raised);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+
+.file-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.file-size {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.file-warning {
+  color: var(--crimson);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* ---------------- Button ---------------- */
+
+.analyze-btn {
+  width: 100%;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow-soft);
+  border-bottom: 3px solid var(--gold);
+}
+
+.analyze-btn:hover {
+  background: var(--navy-dark);
+  transform: translateY(-1px);
+}
+
+.analyze-btn:active {
+  transform: translateY(0);
+}
+
+.analyze-btn .arrow {
+  transition: transform 0.2s ease;
+}
+
+.analyze-btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+.analyze-btn:focus-visible,
+.upload-area:focus-visible {
+  outline: 3px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+.footer-note {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin-top: 18px;
+}
+
+/* ---------------- Loading ---------------- */
+
+.loading-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid var(--border-soft);
+  border-top-color: var(--crimson);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2.4s; }
+  .analyze-btn, .upload-area, .analyze-btn .arrow { transition: none; }
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 480px) {
+  .container { padding: 36px 16px 60px; }
+  .header-section h1 { font-size: 1.65rem; }
+  .card { padding: 22px 20px; }
+  .upload-area { padding: 32px 18px; }
+}

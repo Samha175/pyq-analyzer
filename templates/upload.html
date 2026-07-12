@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Paper Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+</head>
+<body>
+    <div class="container">
+        <div class="account-bar">
+            <span>Logged in as <strong>{{ current_user.username }}</strong></span>
+            <a href="{{ url_for('logout') }}">Log out</a>
+        </div>
+
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10.5" fill="#1B2A4A" stroke="#C9A227" stroke-width="1.5"/>
+                        <path d="M7.5 12.5L10.2 15.2L16.5 8.5" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h1>Question Paper Analyzer</h1>
+            </div>
+            <p class="subtitle">Analyze Question Patterns & Find Frequently Asked Topics</p>
+        </div>
+
+        <!-- How It Works Section -->
+        <div class="card how-it-works-card">
+            <h2>How It Works</h2>
+            <p class="intro-text">Upload your question papers and get instant insights:</p>
+            <ul class="features-list">
+                <li>
+                    <span class="icon">📈</span>
+                    <span>Count how many times each question repeats</span>
+                </li>
+                <li>
+                    <span class="icon">🎯</span>
+                    <span>Identify the most important topics</span>
+                </li>
+                <li>
+                    <span class="icon">📊</span>
+                    <span>View beautiful charts and statistics</span>
+                </li>
+                <li>
+                    <span class="icon">✅</span>
+                    <span>Supports PDF and TXT formats</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Upload Section -->
+        <form id="uploadForm" enctype="multipart/form-data">
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 4H4C2.89 4 2.01 4.89 2.01 6L2 18C2 19.11 2.89 20 4 20H20C21.11 20 22 19.11 22 18V8C22 6.89 21.11 6 20 6H12L10 4Z" fill="#FFC107"/>
+                    </svg>
+                </div>
+                <h3>Choose Question Papers</h3>
+                <p>Click to browse or drag & drop PDF or TXT files</p>
+                <input type="file" id="fileInput" name="files" multiple accept=".pdf,.txt" style="display: none;">
+            </div>
+            <div id="fileList" class="file-list"></div>
+
+            <button type="submit" class="analyze-btn">
+                <span>ANALYZE PAPERS</span>
+                <span class="arrow">→</span>
+            </button>
+        </form>
+
+        <p class="footer-note">💡 Upload 2-5 papers for best results</p>
+
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing your papers...</p>
+        </div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileList = document.getElementById('fileList');
+        const uploadForm = document.getElementById('uploadForm');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+
+        // Client-side allowlist (UX only - server re-validates, see app.py)
+        const ALLOWED_EXTENSIONS = ['.pdf', '.txt'];
+        const MAX_FILES = 5;
+        const MAX_FILE_SIZE_BYTES = 20 * 1024 * 1024; // 20 MB
+
+        // Click to upload
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            fileInput.files = e.dataTransfer.files;
+            updateFileList();
+        });
+
+        fileInput.addEventListener('change', updateFileList);
+
+        function hasAllowedExtension(filename) {
+            const lower = filename.toLowerCase();
+            return ALLOWED_EXTENSIONS.some(ext => lower.endsWith(ext));
+        }
+
+        function updateFileList() {
+            // Security: build the list with safe DOM APIs (textContent),
+            // never innerHTML, so a crafted filename like
+            // "<img src=x onerror=alert(1)>.txt" can't execute as HTML/JS.
+            fileList.innerHTML = '';
+            if (fileInput.files.length === 0) {
+                return;
+            }
+
+            const ul = document.createElement('ul');
+            ul.className = 'files-uploaded';
+
+            for (let file of fileInput.files) {
+                const li = document.createElement('li');
+
+                const icon = document.createElement('span');
+                icon.className = 'file-icon';
+                icon.textContent = '📄';
+
+                const name = document.createElement('span');
+                name.className = 'file-name';
+                name.textContent = file.name; // safe: not parsed as HTML
+
+                li.appendChild(icon);
+                li.appendChild(name);
+
+                if (!hasAllowedExtension(file.name)) {
+                    const warn = document.createElement('span');
+                    warn.className = 'file-warning';
+                    warn.textContent = ' (unsupported type)';
+                    li.appendChild(warn);
+                }
+
+                ul.appendChild(li);
+            }
+
+            fileList.appendChild(ul);
+        }
+
+        uploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const files = Array.from(fileInput.files);
+
+            if (files.length === 0) {
+                alert('Please select at least one file');
+                return;
+            }
+
+            if (files.length > MAX_FILES) {
+                alert(`Please select at most ${MAX_FILES} files`);
+                return;
+            }
+
+            for (const file of files) {
+                if (!hasAllowedExtension(file.name)) {
+                    alert(`"${file.name}" is not a supported file type (only .pdf and .txt are allowed)`);
+                    return;
+                }
+                if (file.size > MAX_FILE_SIZE_BYTES) {
+                    alert(`"${file.name}" is too large (max 20 MB per file)`);
+                    return;
+                }
+            }
+
+            const formData = new FormData();
+            for (let file of files) {
+                formData.append('files', file);
+            }
+
+            loadingIndicator.style.display = 'flex';
+
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    headers: { 'X-CSRFToken': csrfToken },
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const html = await response.text();
+                    document.open();
+                    document.write(html);
+                    document.close();
+                } else {
+                    alert('Error analyzing files. Please try again.');
+                    loadingIndicator.style.display = 'none';
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+                loadingIndicator.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

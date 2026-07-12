@@ -1,0 +1,199 @@
+/* ============================================================
+   Question Paper Analyzer — login.html / register.html styles
+   Uses the same design tokens as style.css / result.css
+   ============================================================ */
+
+.auth-container {
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 64px 24px 60px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 1.02rem;
+}
+
+.auth-logo .logo-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.auth-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 36px 32px;
+  box-shadow: var(--shadow-soft);
+  border-top: 4px solid var(--gold);
+}
+
+.auth-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.55rem;
+  color: var(--navy);
+  margin: 0 0 6px;
+  text-align: center;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin: 0 0 24px;
+}
+
+/* ---------------- Flash messages ---------------- */
+
+.flash-list {
+  margin-bottom: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.flash {
+  font-size: 0.88rem;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.flash-error {
+  background: var(--crimson-soft);
+  color: var(--crimson);
+}
+
+.flash-success {
+  background: var(--gold-soft);
+  color: var(--navy-dark);
+}
+
+.flash-info {
+  background: rgba(27, 42, 74, 0.08);
+  color: var(--navy);
+}
+
+/* ---------------- Form ---------------- */
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  background: var(--paper);
+  color: var(--text-main);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 3px rgba(178, 58, 72, 0.13);
+  background: var(--paper-raised);
+}
+
+.form-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* ---------------- Button ---------------- */
+
+.auth-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.2s ease, transform 0.15s ease;
+  border-bottom: 3px solid var(--gold);
+}
+
+.auth-btn:hover {
+  background: var(--navy-dark);
+  transform: translateY(-1px);
+}
+
+.auth-btn:focus-visible {
+  outline: 3px solid var(--crimson);
+  outline-offset: 2px;
+}
+
+.auth-btn .arrow {
+  transition: transform 0.2s ease;
+}
+
+.auth-btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* ---------------- Switch link ---------------- */
+
+.auth-switch {
+  text-align: center;
+  margin: 22px 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.auth-switch a {
+  color: var(--crimson);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 420px) {
+  .auth-container { padding: 44px 18px 40px; }
+  .auth-card { padding: 28px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-btn { transition: none; }
+}

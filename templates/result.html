@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='result.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+{% if message %}
+    <div class="no-data">
+        <h2>⚠️ Analysis Complete</h2>
+        <p>{{ message }}</p>
+        <a href="/" class="back-button">← Upload More Papers</a>
+    </div>
+{% else %}
+
+<div class="header">
+    <h1>📊 Question Analysis Results</h1>
+    <p>Repeated questions across your exam papers</p>
+</div>
+
+<!-- 🔥 IMPORTANT REPEATED QUESTIONS -->
+{% if results %}
+<div class="questions-section">
+    <h2 class="section-title">🔥 Important Repeated Questions</h2>
+    <p class="section-subtitle">{{ results|length }} key patterns found</p>
+
+    {% for item in results %}
+    <div class="question-card">
+        
+        <div class="question-header">
+            <span class="question-number">{{ loop.index }}</span>
+            <span class="frequency-badge">
+                <strong>Found {{ item.total_count }} times</strong>
+            </span>
+        </div>
+
+        <div class="question-text">
+            <p class="main-question">{{ item.main }}</p>
+        </div>
+
+        <div class="question-meta">
+            <div class="papers-info">
+                <strong>📄 Appears in {{ item.file_count }} unique paper(s):</strong>
+                <div class="papers-list">
+                    {% for paper in item.papers %}
+                        <span class="paper-badge">{{ paper }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <details class="variations-section">
+            <summary class="variations-toggle">
+                <span>🔍 View {{ item.variations|length }} variations of this question</span>
+            </summary>
+            <div class="variations-content">
+                <ol>
+                    {% for v in item.variations %}
+                    <li class="variation-item">{{ v }}</li>
+                    {% endfor %}
+                </ol>
+            </div>
+        </details>
+
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div style="text-align:center; margin-top:50px;">
+    <a href="/" class="back-button">← Analyze More Papers</a>
+</div>
+
+{% endif %}
+</div>
+
+</body>
+</html>

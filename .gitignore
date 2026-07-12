@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+
+# Flask
+instance/
+*.db
+
+# Uploaded files (user data, shouldn't be in version control)
+uploads/*
+!uploads/.gitkeep
